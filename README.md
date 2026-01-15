@@ -2,7 +2,20 @@
 
 This project implements a multi-layered system for managing and prioritizing hospital patients based on their severity and arrival time. It uses a combination of C++ for high-performance Data Structures and Algorithms (DSA), a Python Flask backend for the API and database interaction, and a pure HTML/CSS/JS frontend for the user interface.
 
-## 1. Simple English Explanation of How Everything Works
+## 📘 Academic Context
+
+This project was developed as a **final project for the Data Structures & Algorithms (DSA) course**.
+It demonstrates the practical application of:
+- Object-Oriented Programming (OOP)
+- Priority Queues (Max Heap)
+- Algorithmic problem-solving
+- Integration between C++ and Python
+
+The primary goal of this project is **learning and concept demonstration**, not production deployment.This project focuses primarily on the correct implementation and application of DSA concepts rather than UI design or production deployment.
+
+
+## 1. System Overview
+
 
 The system is designed to ensure that the most critical patients are seen first, while also respecting the order of arrival for patients with similar severity.
 
@@ -114,3 +127,8 @@ This guide assumes you have **MySQL**, a **C++ compiler (g++)**, and **Python 3*
 3.  **Show Next Patient**: Click this button to find the patient with the highest priority (rank 1) and mark their status as "Treated" in the database.
 4.  **Update Severity**: Use the "Update Severity" button next to a patient to change their severity score, which will affect their priority in the next computation.
 5.  **View Patient List**: The table automatically displays all patients, sorted by the last computed priority (highest priority first). Treated patients are listed at the bottom.
+
+## 📌 Notes
+
+This project was developed for academic purposes and may be extended or refactored in future semesters as new concepts are learned.
+

@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+.env
+
+# C++
+*.exe
+*.out
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

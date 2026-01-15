@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hospital Patient Priority Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Font: Poppins for a modern, professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header-bar">
+        <div class="container header-content">
+            <h1 class="logo">Smart Hospital Priority System</h1>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="showModal('add-patient-modal' )">
+                    <i class="icon-plus"></i> Add Patient
+                </button>
+                <button class="btn btn-warning" onclick="computePriorities()">
+                    <i class="icon-compute"></i> Compute Priorities
+                </button>
+                <button class="btn btn-danger" onclick="getNextPatient()">
+                    <i class="icon-next"></i> Show Next Patient
+                </button>
+                <button class="btn btn-secondary" onclick="fetchPatients()">
+                    <i class="icon-refresh"></i> Refresh List
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container main-content">
+        <div class="status-message-container">
+            <p class="status-message" id="status-message"></p>
+        </div>
+
+        <div class="card patient-list-card">
+            <h2>Patient Priority Queue</h2>
+            <div class="table-responsive">
+                <table id="patient-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Priority</th>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Disease</th>
+                            <th>Severity (1-10)</th>
+                            <th>Arrival Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Patient data will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals (Unchanged structure, only styling will update) -->
+    <div id="add-patient-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('add-patient-modal')">&times;</span>
+            <h2>Add New Patient</h2>
+            <form id="add-patient-form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>  
+
+                <label for="age">Age:</label>
+                <input type="number" id="age" min="0" required>  
+
+                <label for="disease">Disease/Symptom:</label>
+                <input type="text" id="disease" required>  
+
+                <label for="severity">Severity (1-10):</label>
+                <input type="number" id="severity" min="1" max="10" required>  
+
+                <button type="submit" class="btn btn-primary">Add Patient</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="update-severity-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('update-severity-modal')">&times;</span>
+            <h2>Update Patient Severity</h2>
+            <form id="update-severity-form">
+                <input type="hidden" id="update-patient-id">
+                <p>Updating severity for Patient ID: <span id="display-patient-id"></span></p>
+                <label for="new-severity">New Severity (1-10):</label>
+                <input type="number" id="new-severity" min="1" max="10" required>  
+
+                <button type="submit" class="btn btn-primary">Update Severity</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
